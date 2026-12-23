@@ -1,0 +1,7 @@
+build/
+release/
+signing/
+.qtcreator/
+*.user
+*.keystore
+*.jks

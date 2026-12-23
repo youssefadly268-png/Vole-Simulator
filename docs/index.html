@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vole Simulator — Brookshear Machine Simulator</title>
+  <meta name="description" content="Download Vole Simulator v2.0 for Android and Windows. Interactive Brookshear / Vole machine simulator with CPU, Registers, 256-byte Memory Grid, Float/Int ALU, Screen Output, and Execution Trace." />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <style>
+    :root {
+      --bg: #12131c;
+      --bg-surface: #1a1b26;
+      --bg-card: #24283b;
+      --border: #414868;
+      --text: #c0caf5;
+      --muted: #8892b8;
+      --blue: #7aa2f7;
+      --cyan: #7dcfff;
+      --purple: #bb9af7;
+      --purple-glow: rgba(168, 85, 247, 0.35);
+      --green: #9ece6a;
+      --amber: #e0af68;
+      --red: #f7768e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(ellipse 60% 45% at 50% -10%, rgba(139, 92, 246, 0.25), transparent 70%),
+        radial-gradient(ellipse 50% 40% at 90% 100%, rgba(122, 162, 247, 0.12), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      padding: 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(65, 72, 104, 0.45);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.01em;
+    }
+
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      box-shadow: 0 0 18px var(--purple-glow);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 72px 0 56px;
+    }
+
+    .hero-icon {
+      width: 128px;
+      height: 128px;
+      border-radius: 28px;
+      margin: 0 auto 28px;
+      display: block;
+      border: 1px solid rgba(187, 154, 247, 0.45);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.55),
+        0 0 60px var(--purple-glow);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(187, 154, 247, 0.14);
+      border: 1px solid rgba(187, 154, 247, 0.4);
+      color: var(--purple);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ffffff 10%, var(--purple) 55%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 16px;
+    }
+
+    .subtitle {
+      max-width: 640px;
+      margin: 0 auto 36px;
+      color: var(--muted);
+      font-size: clamp(1rem, 2.2vw, 1.15rem);
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 28px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #9333ea 0%, #6d28d9 100%);
+      color: #ffffff;
+      border: 1px solid rgba(196, 181, 253, 0.4);
+      box-shadow: 0 10px 30px rgba(147, 51, 234, 0.42);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 14px 36px rgba(147, 51, 234, 0.58);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--blue);
+      color: #ffffff;
+    }
+
+    .download-meta {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .download-meta code {
+      background: var(--bg-card);
+      padding: 2px 7px;
+      border-radius: 5px;
+      color: var(--cyan);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+    }
+
+    /* Sections */
+    section {
+      padding: 46px 0;
+    }
+
+    h2 {
+      font-size: 1.65rem;
+      margin-bottom: 10px;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 30px;
+      font-size: 0.96rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: rgba(36, 40, 59, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      backdrop-filter: blur(8px);
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Opcode table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 11px 16px;
+      text-align: left;
+      border-bottom: 1px solid rgba(65, 72, 104, 0.45);
+    }
+
+    th {
+      background: var(--bg-card);
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .op {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--purple);
+      font-weight: 700;
+    }
+
+    /* Install steps */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      background: rgba(122, 162, 247, 0.18);
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-right: 8px;
+    }
+
+    pre {
+      margin-top: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      overflow-x: auto;
+      font-size: 0.83rem;
+      color: var(--green);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 26px 0 36px;
+      border-top: 1px solid rgba(65, 72, 104, 0.45);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    footer a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 48px 0 36px; }
+      .nav-links { display: none; }
+      .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="#">
+        <img src="icon.png" alt="Vole Simulator Icon" />
+        <span>Vole Simulator</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#opcodes">Opcodes</a>
+        <a href="#install">Install</a>
+        <a id="nav-github" href="https://github.com/YOUR_USERNAME/Vole-Simulator" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <img class="hero-icon" src="icon.png" alt="Vole Simulator App Icon" />
+        <div class="badge">v2.0 Release &bull; Android &amp; Windows</div>
+        <h1>Vole Simulator</h1>
+        <p class="subtitle">
+          A fast, modern Brookshear (Vole) Machine Simulator built in C++ &amp; Qt 6.
+          Write hex programs, step instruction-by-instruction, inspect all 16 registers and 256 bytes of memory, and watch live screen output on your phone or PC.
+        </p>
+
+        <div class="cta-group">
+          <a id="btn-download-android" class="btn btn-primary"
+             href="https://github.com/YOUR_USERNAME/Vole-Simulator/releases/latest/download/Vole-Simulator.apk">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Download for Android (.APK)
+          </a>
+
+          <a id="btn-download-windows" class="btn btn-secondary"
+             href="https://github.com/YOUR_USERNAME/Vole-Simulator/releases/latest/download/Vole-Simulator-Windows.zip">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M2 4.5l8.5-1.2v8.2H2V4.5zm9.5-1.35L22 1.6v9.9h-10.5V3.15zM2 12.5h8.5v8.2L2 19.5v-7zm9.5 0H22v9.9l-10.5-1.55V12.5z"/>
+            </svg>
+            Download for Windows (.ZIP)
+          </a>
+        </div>
+
+        <p class="download-meta">
+          Android 9+ (<code>arm64-v8a</code>, signed APK) &bull; Windows 10/11 (64-bit standalone)
+        </p>
+      </section>
+
+      <section id="features">
+        <h2>Everything You Need to Learn &amp; Debug Vole</h2>
+        <p class="section-sub">Responsive mobile tabs on Android, 3-column studio layout on desktop.</p>
+        <div class="features-grid">
+          <div class="card">
+            <h3>Live CPU &amp; IR Decoder</h3>
+            <p>View PC, status (READY / LOADED / RUNNING / HALTED), raw IR hex, opcode, and a plain-English decoded description of every instruction.</p>
+          </div>
+          <div class="card">
+            <h3>Interactive Memory &amp; Registers</h3>
+            <p>Inspect all 256 memory bytes and R0&ndash;RF (Hex, Decimal, and Brookshear 8-bit Float). Tap any cell or register to edit its value live.</p>
+          </div>
+          <div class="card">
+            <h3>Step, Timed Run &amp; Run to Halt</h3>
+            <p>Single-step with amber change highlights, animate execution with an adjustable 20&ndash;1000 ms speed slider, or run straight to <code>C000</code>.</p>
+          </div>
+          <div class="card">
+            <h3>Built-in Editor &amp; Samples</h3>
+            <p>Edit hex assembly with inline <code>;</code> comments, load <code>.txt</code> files directly from Android storage, auto-detect <code>; pc:</code> headers, or try 4 built-in samples.</p>
+          </div>
+          <div class="card">
+            <h3>Screen Output Terminal</h3>
+            <p>Tracks writes to memory-mapped screen addresses <code>0xFF</code> and <code>0x00</code> with both ASCII character decoding and hex/decimal values.</p>
+          </div>
+          <div class="card">
+            <h3>Execution Trace Log</h3>
+            <p>Records every step, jump, register edit, memory change, and helpful error troubleshooting tips whenever an invalid opcode is encountered.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="opcodes">
+        <h2>Supported Brookshear Instruction Set</h2>
+        <p class="section-sub">Full implementation of all 12 Vole opcodes (<code>0x1</code> &ndash; <code>0xC</code>).</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Opcode</th><th>Format</th><th>Operation</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="op">1</td><td><code>1RXY</code></td><td>Load register <code>R</code> with the value stored in memory address <code>XY</code></td></tr>
+              <tr><td class="op">2</td><td><code>2RXY</code></td><td>Load register <code>R</code> with immediate bit pattern <code>XY</code></td></tr>
+              <tr><td class="op">3</td><td><code>3RXY</code></td><td>Store register <code>R</code> into memory <code>XY</code> (<code>0xFF</code> / <code>0x00</code> outputs to Screen)</td></tr>
+              <tr><td class="op">4</td><td><code>40RS</code></td><td>Move/copy bit pattern in register <code>R</code> to register <code>S</code></td></tr>
+              <tr><td class="op">5</td><td><code>5RST</code></td><td>Add registers <code>S</code> and <code>T</code> (two's complement integer) into <code>R</code></td></tr>
+              <tr><td class="op">6</td><td><code>6RST</code></td><td>Add registers <code>S</code> and <code>T</code> (Brookshear 8-bit floating point) into <code>R</code></td></tr>
+              <tr><td class="op">7</td><td><code>7RST</code></td><td>Bitwise <code>OR</code> of <code>S</code> and <code>T</code> into <code>R</code></td></tr>
+              <tr><td class="op">8</td><td><code>8RST</code></td><td>Bitwise <code>AND</code> of <code>S</code> and <code>T</code> into <code>R</code></td></tr>
+              <tr><td class="op">9</td><td><code>9RST</code></td><td>Bitwise <code>XOR</code> of <code>S</code> and <code>T</code> into <code>R</code></td></tr>
+              <tr><td class="op">A</td><td><code>AR0X</code></td><td>Rotate register <code>R</code> right by <code>X</code> bits</td></tr>
+              <tr><td class="op">B</td><td><code>BRXY</code></td><td>Jump to memory address <code>XY</code> if register <code>R</code> equals <code>R0</code></td></tr>
+              <tr><td class="op">C</td><td><code>C000</code></td><td>Halt program execution</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="install">
+        <h2>How to Install</h2>
+        <p class="section-sub">Standalone packages — no extra runtime or installer dependencies required.</p>
+        <div class="steps">
+          <div class="card">
+            <h3><span class="step-num">1</span>Android</h3>
+            <p>Download <strong>Vole-Simulator.apk</strong>, tap the downloaded file, allow <em>"Install unknown apps"</em> when prompted, and open <strong>Vole Simulator</strong>.</p>
+            <pre>adb install -r Vole-Simulator.apk</pre>
+          </div>
+          <div class="card">
+            <h3><span class="step-num">2</span>Windows</h3>
+            <p>Download <strong>Vole-Simulator-Windows.zip</strong>, extract it anywhere, and launch <strong>Vole Simulator.exe</strong>. All Qt libraries are bundled.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Vole Simulator v2.0 &bull; Built with C++17 &amp; Qt 6.12 &bull;
+        <a id="footer-github" href="https://github.com/YOUR_USERNAME/Vole-Simulator" target="_blank" rel="noopener">View on GitHub</a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    // Update this single line with your GitHub username/repository after pushing:
+    const GITHUB_REPO = "YOUR_USERNAME/Vole-Simulator";
+
+    if (GITHUB_REPO && !GITHUB_REPO.includes("YOUR_USERNAME")) {
+      const base = `https://github.com/${GITHUB_REPO}`;
+      document.getElementById("btn-download-android").href = `${base}/releases/latest/download/Vole-Simulator.apk`;
+      document.getElementById("btn-download-windows").href = `${base}/releases/latest/download/Vole-Simulator-Windows.zip`;
+      document.getElementById("nav-github").href = base;
+      document.getElementById("footer-github").href = base;
+    }
+  </script>
+</body>
+</html>
