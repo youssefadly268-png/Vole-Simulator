@@ -361,7 +361,7 @@
 
         <div class="cta-group">
           <a id="btn-download-android" class="btn btn-primary"
-             href="https://github.com/YOUR_USERNAME/Vole-Simulator/releases/download/v1.0.apk/Vole-Simulator.apk">
+             href="https://github.com/YOUR_USERNAME/Vole-Simulator/releases/v1.0.apk/download/Vole-Simulator.apk">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
               <polyline points="7 10 12 15 17 10"/>
@@ -371,7 +371,7 @@
           </a>
 
           <a id="btn-download-windows" class="btn btn-secondary"
-             href="https://github.com/YOUR_USERNAME/Vole-Simulator/releases/download/v1.0.exe/Vole-Simulator-Windows.zip">
+             href="https://github.com/YOUR_USERNAME/Vole-Simulator/releases/v1.0.exe/download/Vole-Simulator-Windows.zip">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M2 4.5l8.5-1.2v8.2H2V4.5zm9.5-1.35L22 1.6v9.9h-10.5V3.15zM2 12.5h8.5v8.2L2 19.5v-7zm9.5 0H22v9.9l-10.5-1.55V12.5z"/>
             </svg>
@@ -472,8 +472,8 @@
 
     if (GITHUB_REPO && !GITHUB_REPO.includes("YOUR_USERNAME")) {
       const base = `https://github.com/${GITHUB_REPO}`;
-      document.getElementById("btn-download-android").href = `${base}/releases/download/v1.0.apk/Vole-Simulator.apk`;
-      document.getElementById("btn-download-windows").href = `${base}/releases/download/v1.0.exe/Vole-Simulator-Windows.zip`;
+      document.getElementById("btn-download-android").href = `${base}/releases/v1.0.apk/download/Vole-Simulator.apk`;
+      document.getElementById("btn-download-windows").href = `${base}/releases/v1.0.exe/download/Vole-Simulator-Windows.zip`;
       document.getElementById("nav-github").href = base;
       document.getElementById("footer-github").href = base;
     }
