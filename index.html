@@ -472,8 +472,8 @@
 
     if (GITHUB_REPO && !GITHUB_REPO.includes("YOUR_USERNAME")) {
       const base = `https://github.com/${GITHUB_REPO}`;
-      document.getElementById("btn-download-android").href = `${base}/releases/latest/download/Vole-Simulator.apk`;
-      document.getElementById("btn-download-windows").href = `${base}/releases/latest/download/Vole-Simulator-Windows.zip`;
+      document.getElementById("btn-download-android").href = `${base}/releases/download/Vole-Simulator.apk`;
+      document.getElementById("btn-download-windows").href = `${base}/releases/download/Vole-Simulator-Windows.zip`;
       document.getElementById("nav-github").href = base;
       document.getElementById("footer-github").href = base;
     }
